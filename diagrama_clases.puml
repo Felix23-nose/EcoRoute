@@ -1,0 +1,24 @@
+@startuml
+
+class PuntoRecogida {
+    - id: int
+    - direccion: String
+    - tipoResiduo: String
+}
+
+class Vehiculo {
+    - id: int
+    - matricula: String
+    - capacidad: double
+}
+
+class Ruta {
+    - id: int
+    - distancia: double
+    - duracion: double
+}
+
+PuntoRecogida "1..*" --> "1" Ruta
+Vehiculo "1" --> "1..*" Ruta
+
+@enduml
